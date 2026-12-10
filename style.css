@@ -47,3 +47,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid white; outline-offset
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.held-title {
+  font-size: clamp(5rem, 14vw, 11rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: white;
+}
+
+.held-values {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.held-values span:not(:last-child)::after {
+  content: "|";
+  margin-left: 18px;
+  color: white;
+}
