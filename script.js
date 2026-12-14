@@ -1,4 +1,3 @@
-
 // =====================================
 // MOBILE NAVIGATION
 // =====================================
@@ -35,7 +34,7 @@ if (menuButton && navigation) {
 
 
 // =====================================
-// REGISTRATION FORM
+// PAGE 1: ACCOUNT REGISTRATION
 // =====================================
 
 const registrationForm =
@@ -43,115 +42,8 @@ const registrationForm =
 
 if (registrationForm) {
 
-  const progressBar =
-    document.querySelector('#progress-bar');
-
-  const progressNumber =
-    document.querySelector('#progress-number');
-
-  const progressTrack =
-    document.querySelector('#progress-track');
-
   const message =
     document.querySelector('#form-message');
-
-
-  // =====================================
-  // UPDATE REGISTRATION PROGRESS
-  // =====================================
-
-  function updateProgress() {
-
-    const requiredFields = [
-      ...registrationForm.querySelectorAll('[required]')
-    ];
-
-    // Prevent radio buttons from being counted separately.
-    const groups = new Map();
-
-    requiredFields.forEach(field => {
-
-      const key = field.type === 'radio'
-        ? `radio-${field.name}`
-        : field.name;
-
-      if (!groups.has(key)) {
-        groups.set(key, field);
-      }
-
-    });
-
-    // Count each required field or radio group once.
-    const total = groups.size + 1;
-
-    let completed = 0;
-
-    groups.forEach(field => {
-
-      if (field.type === 'radio') {
-
-        const selected = registrationForm.querySelector(
-          `input[name="${field.name}"]:checked`
-        );
-
-        if (selected) completed++;
-
-      } else if (field.type === 'checkbox') {
-
-        if (field.checked) completed++;
-
-      } else {
-
-        if (field.value.trim() !== '') {
-          completed++;
-        }
-
-      }
-
-    });
-
-    // Count workdays as one completed requirement.
-    const selectedDays =
-      registrationForm.querySelectorAll(
-        'input[name="workdays"]:checked'
-      );
-
-    if (selectedDays.length > 0) {
-      completed++;
-    }
-
-    const percentage = Math.round(
-      (completed / total) * 100
-    );
-
-    progressBar.style.width = `${percentage}%`;
-
-    progressNumber.textContent =
-      `${percentage}%`;
-
-    progressTrack.setAttribute(
-      'aria-valuenow',
-      percentage
-    );
-  }
-
-
-  // Update whenever the user changes an answer.
-
-  registrationForm.addEventListener(
-    'input',
-    updateProgress
-  );
-
-  registrationForm.addEventListener(
-    'change',
-    updateProgress
-  );
-
-
-  // =====================================
-  // FORM SUBMISSION
-  // =====================================
 
   registrationForm.addEventListener('submit', event => {
 
@@ -159,56 +51,308 @@ if (registrationForm) {
 
     message.textContent = '';
 
-    // Check required fields.
+    // Check that all required fields are completed.
     if (!registrationForm.checkValidity()) {
-
       registrationForm.reportValidity();
+      return;
+    }
+
+    // Collect the account information.
+    const formData = new FormData(registrationForm);
+
+    const accountData = Object.fromEntries(
+      formData.entries()
+    );
+
+    // Keep the information temporarily for Page 2.
+    try {
+
+      sessionStorage.setItem(
+        'heldLineRegistration',
+        JSON.stringify(accountData)
+      );
+
+      // Continue to the second registration page.
+      window.location.href = 'questions.html';
+
+    } catch (error) {
+
+      console.error('Unable to store demo information:', error);
+
+      message.textContent =
+        'Unable to continue. Please check your browser settings.';
+
+    }
+
+  });
+
+}
+
+
+// =====================================
+// TIME DROPDOWN OPTIONS
+// =====================================
+
+function formatTime(hour, minute) {
+
+  const period = hour >= 12 ? 'PM' : 'AM';
+
+  let displayHour = hour % 12;
+
+  if (displayHour === 0) {
+    displayHour = 12;
+  }
+
+  const displayMinute = String(minute).padStart(2, '0');
+
+  return `${displayHour}:${displayMinute} ${period}`;
+}
+
+
+function populateTimeOptions(select) {
+
+  // Start at 6:00 AM and end at 10:00 PM.
+  for (let hour = 6; hour <= 22; hour++) {
+
+    for (let minute = 0; minute < 60; minute += 30) {
+
+      // Do not add times after 10:00 PM.
+      if (hour === 22 && minute > 0) {
+        continue;
+      }
+
+      const option = document.createElement('option');
+
+      const formattedTime = formatTime(hour, minute);
+
+      // Store time in 24-hour format.
+      option.value =
+        `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+
+      option.textContent = formattedTime;
+
+      select.appendChild(option);
+    }
+  }
+}
+
+
+// =====================================
+// PAGE 2: QUESTIONS AND PREFERENCES
+// =====================================
+
+const questionsForm =
+  document.querySelector('#questions-form');
+
+if (questionsForm) {
+
+  const message =
+    document.querySelector('#form-message');
+
+  const successMessage =
+    document.querySelector('#success-message');
+
+
+  // =====================================
+  // CHECK PAGE 1 INFORMATION
+  // =====================================
+
+  let accountData;
+
+  try {
+
+    const savedData = sessionStorage.getItem(
+      'heldLineRegistration'
+    );
+
+    if (!savedData) {
+      window.location.replace('register.html');
+    } else {
+      accountData = JSON.parse(savedData);
+    }
+
+  } catch (error) {
+
+    console.error('Unable to retrieve registration data:', error);
+
+    window.location.replace('register.html');
+
+  }
+
+
+  // =====================================
+  // SET UP WORKDAY TIME DROPDOWNS
+  // =====================================
+
+  const workdayCheckboxes =
+    questionsForm.querySelectorAll(
+      'input[name="workdays"]'
+    );
+
+  workdayCheckboxes.forEach(checkbox => {
+
+    const day = checkbox.value;
+
+    const timeSelect =
+      questionsForm.querySelector(
+        `[data-time-for="${day}"]`
+      );
+
+    if (!timeSelect) return;
+
+    // Add available times.
+    populateTimeOptions(timeSelect);
+
+    // Enable time selection only when the day is selected.
+    function updateTimeDropdown() {
+
+      timeSelect.disabled = !checkbox.checked;
+
+      timeSelect.required = checkbox.checked;
+
+      if (!checkbox.checked) {
+        timeSelect.value = '';
+      }
+
+    }
+
+    checkbox.addEventListener(
+      'change',
+      updateTimeDropdown
+    );
+
+    // Initial dropdown state.
+    updateTimeDropdown();
+
+  });
+
+
+  // =====================================
+  // FORM SUBMISSION
+  // =====================================
+
+  questionsForm.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    message.textContent = '';
+
+    // Check all regular required fields.
+    if (!questionsForm.checkValidity()) {
+
+      questionsForm.reportValidity();
 
       return;
     }
 
-    // Check workday selection.
-    const selectedDays =
-      registrationForm.querySelectorAll(
-        'input[name="workdays"]:checked'
-      );
+
+    // =====================================
+    // CHECK WORKDAY SELECTION
+    // =====================================
+
+    const selectedDays = Array.from(workdayCheckboxes)
+      .filter(checkbox => checkbox.checked)
+      .map(checkbox => checkbox.value);
 
     if (selectedDays.length === 0) {
 
       message.textContent =
         'Please select at least one project workday.';
 
-      message.style.color = '#ff4088';
-
       return;
     }
 
-    // Collect form information.
-    const formData =
-      new FormData(registrationForm);
 
-    const registrationData =
-      Object.fromEntries(formData.entries());
+    // =====================================
+    // COLLECT CHECK-IN TIMES
+    // =====================================
 
-    // Include all selected workdays.
-    registrationData.workdays =
-      Array.from(selectedDays).map(day => day.value);
+    const checkinTimes = {};
 
-    // Show completion message.
-    message.textContent =
-      'Your registration form is complete! Database connection is the next step.';
+    for (const day of selectedDays) {
 
-    message.style.color = '#ff80ae';
+      const timeSelect =
+        questionsForm.querySelector(
+          `[data-time-for="${day}"]`
+        );
 
-    console.log(
-      'Registration Information:',
-      registrationData
+      if (!timeSelect || !timeSelect.value) {
+
+        message.textContent =
+          `Please choose a check-in time for ${day}.`;
+
+        timeSelect?.focus();
+
+        return;
+      }
+
+      checkinTimes[day] = {
+        time: timeSelect.value,
+        displayTime:
+          timeSelect.options[timeSelect.selectedIndex].textContent
+      };
+
+    }
+
+
+    // =====================================
+    // COLLECT PROJECT INFORMATION
+    // =====================================
+
+    const formData = new FormData(questionsForm);
+
+    const projectData = Object.fromEntries(
+      formData.entries()
     );
 
+    // Remove individual time fields from the main object.
+    selectedDays.forEach(day => {
+      delete projectData[`time_${day}`];
+    });
+
+    // Add all selected workdays.
+    projectData.workdays = selectedDays;
+
+    // Add each day's selected check-in time.
+    projectData.checkinTimes = checkinTimes;
+
+
+    // =====================================
+    // COMBINE BOTH REGISTRATION PAGES
+    // =====================================
+
+    const completeRegistration = {
+      ...accountData,
+      ...projectData
+    };
+
+
+    // =====================================
+    // DEMO COMPLETION
+    // =====================================
+
+    console.log(
+      'THE HELD LINE - COMPLETE DEMO REGISTRATION:',
+      completeRegistration
+    );
+
+    // Hide the form after successful completion.
+    questionsForm.hidden = true;
+
+    message.textContent = '';
+
+    // Show the completion screen.
+    if (successMessage) {
+      successMessage.hidden = false;
+      successMessage.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }
+
+    // Remove temporary account information.
+    sessionStorage.removeItem('heldLineRegistration');
+
   });
-
-
-  // Initial progress.
-  updateProgress();
 
 }
