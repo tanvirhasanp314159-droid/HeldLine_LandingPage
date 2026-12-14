@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Preferences | The Held Line</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body class="registration-page">
+
+  <header class="navbar">
+    <a class="logo" href="index.html">
+      THE HELD <span>LINE</span>
+    </a>
+
+    <a class="back-home" href="index.html">← Back to Home</a>
+  </header>
+
+  <main class="registration-container">
+
+    <div class="registration-heading">
+      <p class="eyebrow">THE HELD LINE</p>
+      <h1>YOUR ACCOUNTABILITY PLAN</h1>
+      <p>Tell us about your goals and when you want to check in.</p>
+    </div>
+
+    <div class="page-progress">
+      <div class="progress-info">
+        <span>Step 2 of 2 — Your Preferences</span>
+        <span>100%</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" style="width: 100%"></div>
+      </div>
+    </div>
+
+    <form id="questions-form">
+
+      <!-- PREFERENCES -->
+
+      <section class="form-card">
+
+        <div class="form-heading">
+          <span class="step-number">1</span>
+
+          <div>
+            <h2>Preferences</h2>
+            <p>When and how you want to be checked in on.</p>
+          </div>
+        </div>
+
+        <div class="form-fields">
+
+          <label>
+            Timezone
+
+            <select name="timezone" required>
+              <option value="">Select your timezone</option>
+              <option value="America/New_York">America/New_York</option>
+              <option value="America/Chicago">America/Chicago</option>
+              <option value="America/Denver">America/Denver</option>
+              <option value="America/Los_Angeles">America/Los_Angeles</option>
+              <option value="Europe/London">Europe/London</option>
+              <option value="Asia/Tokyo">Asia/Tokyo</option>
+            </select>
+          </label>
+
+          <label>
+            Preferred Language
+
+            <select name="language" required>
+              <option value="">Select your language</option>
+              <option value="English">English</option>
+              <option value="Spanish">Spanish</option>
+              <option value="French">French</option>
+            </select>
+          </label>
+
+          <div class="question-group">
+
+            <h3>Which days do you work on your project?</h3>
+
+            <p class="field-hint">
+              Select all that apply. Then choose a check-in time for each day.
+            </p>
+
+            <div class="day-time-list">
+
+              <div class="day-time-row">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workdays" value="Monday">
+                  Monday
+                </label>
+                <select data-time-for="Monday" disabled>
+                  <option value="">Choose a check-in time</option>
+                </select>
+              </div>
+
+              <div class="day-time-row">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workdays" value="Tuesday">
+                  Tuesday
+                </label>
+                <select data-time-for="Tuesday" disabled>
+                  <option value="">Choose a check-in time</option>
+                </select>
+              </div>
+
+              <div class="day-time-row">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workdays" value="Wednesday">
+                  Wednesday
+                </label>
+                <select data-time-for="Wednesday" disabled>
+                  <option value="">Choose a check-in time</option>
+                </select>
+              </div>
+
+              <div class="day-time-row">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workdays" value="Thursday">
+                  Thursday
+                </label>
+                <select data-time-for="Thursday" disabled>
+                  <option value="">Choose a check-in time</option>
+                </select>
+              </div>
+
+              <div class="day-time-row">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workdays" value="Friday">
+                  Friday
+                </label>
+                <select data-time-for="Friday" disabled>
+                  <option value="">Choose a check-in time</option>
+                </select>
+              </div>
+
+              <div class="day-time-row">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workdays" value="Saturday">
+                  Saturday
+                </label>
+                <select data-time-for="Saturday" disabled>
+                  <option value="">Choose a check-in time</option>
+                </select>
+              </div>
+
+              <div class="day-time-row">
+                <label class="day-checkbox">
+                  <input type="checkbox" name="workdays" value="Sunday">
+                  Sunday
+                </label>
+                <select data-time-for="Sunday" disabled>
+                  <option value="">Choose a check-in time</option>
+                </select>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PROJECT -->
+
+      <section class="form-card">
+
+        <div class="form-heading">
+          <span class="step-number">2</span>
+
+          <div>
+            <h2>Your Project</h2>
+            <p>What are you working toward?</p>
+          </div>
+        </div>
+
+        <div class="form-fields">
+
+          <label>
+            What's Your Goal?
+
+            <input type="text" name="goal"
+              placeholder="e.g. Ship my side project by June"
+              required>
+          </label>
+
+          <label>
+            Category
+
+            <select name="category" required>
+              <option value="">Choose a category</option>
+              <option>Education</option>
+              <option>Business</option>
+              <option>Career</option>
+              <option>Health & Fitness</option>
+              <option>Personal Development</option>
+              <option>Creative Project</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            Project Timeline
+
+            <select name="timeline" required>
+              <option value="">Choose your timeline</option>
+              <option>One week</option>
+              <option>One month</option>
+              <option>Two months</option>
+              <option>Three to six months</option>
+              <option>More than six months</option>
+            </select>
+          </label>
+
+        </div>
+      </section>
+
+      <!-- QUICK QUESTIONS -->
+
+      <section class="form-card">
+
+        <div class="form-heading">
+          <span class="step-number">3</span>
+
+          <div>
+            <h2>A Few Quick Questions</h2>
+            <p>Help us personalize your experience.</p>
+          </div>
+        </div>
+
+        <div class="form-fields">
+
+          <div class="question-group">
+            <h3>What stage is your project currently in?</h3>
+
+            <div class="choice-list">
+              <label>
+                <input type="radio" name="stage" value="Vague idea" required>
+                A. Vague idea, not much else
+              </label>
+
+              <label>
+                <input type="radio" name="stage" value="General direction">
+                B. I know the general direction
+              </label>
+
+              <label>
+                <input type="radio" name="stage" value="Solid plan">
+                C. I have a solid plan
+              </label>
+
+              <label>
+                <input type="radio" name="stage" value="Fully mapped out">
+                D. Fully mapped out
+              </label>
+            </div>
+          </div>
+
+          <div class="question-group">
+            <h3>What is the status of your project currently?</h3>
+
+            <div class="choice-list">
+              <label>
+                <input type="radio" name="status" value="Not started" required>
+                A. Haven't started
+              </label>
+
+              <label>
+                <input type="radio" name="status" value="Just getting going">
+                B. Just getting going
+              </label>
+
+              <label>
+                <input type="radio" name="status" value="Partway through">
+                C. Partway through
+              </label>
+
+              <label>
+                <input type="radio" name="status" value="Final stretch">
+                D. Final stretch
+              </label>
+            </div>
+          </div>
+
+          <div class="question-group">
+            <h3>How many times have you attempted this project?</h3>
+
+            <div class="choice-list">
+              <label>
+                <input type="radio" name="attempts" value="Brand new" required>
+                A. Brand new
+              </label>
+
+              <label>
+                <input type="radio" name="attempts" value="Tried once">
+                B. Tried once
+              </label>
+
+              <label>
+                <input type="radio" name="attempts" value="Tried a few times">
+                C. Tried a few times
+              </label>
+
+              <label>
+                <input type="radio" name="attempts" value="Been at this a while">
+                D. Been at this a while
+              </label>
+            </div>
+          </div>
+
+          <div class="question-group">
+            <h3>
+              How many hours can you dedicate to your project each week?
+            </h3>
+
+            <div class="choice-list">
+              <label>
+                <input type="radio" name="availability" value="Less than 1 hour" required>
+                A. Less than 1 hour
+              </label>
+
+              <label>
+                <input type="radio" name="availability" value="1 to 3 hours">
+                B. 1 to 3 hours
+              </label>
+
+              <label>
+                <input type="radio" name="availability" value="4 to 7 hours">
+                C. 4 to 7 hours
+              </label>
+
+              <label>
+                <input type="radio" name="availability" value="8+ hours">
+                D. 8+ hours
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- OPTIONAL REFERRAL -->
+
+      <section class="form-card">
+
+        <div class="form-heading">
+          <span class="step-number">4</span>
+
+          <div>
+            <h2>One Last Thing!</h2>
+            <p>Almost there.</p>
+          </div>
+        </div>
+
+        <div class="form-fields">
+
+          <label>
+            Referral Code
+            <span class="optional">Optional</span>
+
+            <input type="text" name="referral"
+              placeholder="E.G. AB12CD">
+
+            <span class="field-hint">
+              Got one from a friend? Pop it in here.
+            </span>
+          </label>
+
+        </div>
+      </section>
+
+      <!-- NAVIGATION BUTTONS -->
+
+      <div class="form-actions">
+
+        <a href="register.html" class="secondary-button">
+          ← Back
+        </a>
+
+        <button type="submit" class="signup-button">
+          Complete Demo Registration →
+        </button>
+
+      </div>
+
+      <p id="form-message" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div id="success-message" class="success-message" hidden>
+
+      <div class="success-icon">✓</div>
+
+      <h2>You're All Set!</h2>
+
+      <p>
+        Your demo registration has been completed.
+        Thank you for trying The Held Line.
+      </p>
+
+      <p class="field-hint">
+        This is a demonstration. Your information has not been
+        saved to a permanent account or database.
+      </p>
+
+      <a href="index.html" class="button">
+        Return Home
+      </a>
+
+    </div>
+
+    <footer class="registration-footer">
+      <p>
+        The Held Line is a service of ByHeld.
+        Msg & data rates may apply. Reply STOP to cancel.
+      </p>
+
+      <p>
+        <a href="https://www.theheldline.com/terms">Terms</a> ·
+        <a href="https://www.theheldline.com/privacy">Privacy</a> ·
+        <a href="https://www.theheldline.com/sms-policy">SMS Policy</a> ·
+        <a href="mailto:theheldline@gmail.com">Contact</a>
+      </p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
