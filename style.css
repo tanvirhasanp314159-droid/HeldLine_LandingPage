@@ -1,4 +1,3 @@
-
 /* =========================================
    THE HELD LINE - MAIN STYLESHEET
 ========================================= */
@@ -49,17 +48,11 @@ button {
     cursor: pointer;
 }
 
-h1,
-h2,
-h3,
-p {
+h1, h2, h3, p {
     margin: 0;
 }
 
-/* =========================================
-   NAVIGATION
-========================================= */
-
+/* NAVIGATION */
 .navbar {
     position: sticky;
     top: 0;
@@ -96,7 +89,8 @@ nav a {
     transition: color 0.2s ease;
 }
 
-nav a:hover {
+nav a:hover,
+.back-home:hover {
     color: var(--accent);
 }
 
@@ -110,14 +104,12 @@ nav a:hover {
     font-size: 1.2rem;
 }
 
-/* =========================================
-   BUTTONS
-========================================= */
-
-.button {
+/* BUTTONS */
+.button,
+.signup-button,
+.next-button,
+.back-button {
     display: inline-block;
-    background: var(--accent);
-    color: #141016;
     border: 0;
     border-radius: 8px;
     padding: 12px 25px;
@@ -125,16 +117,31 @@ nav a:hover {
     transition: 0.2s ease;
 }
 
-.button:hover {
-    background: var(--accent-hover);
+.button,
+.signup-button,
+.next-button {
+    background: var(--accent);
     color: #141016;
+}
+
+.button:hover,
+.signup-button:hover,
+.next-button:hover {
+    background: var(--accent-hover);
     transform: translateY(-2px);
 }
 
-/* =========================================
-   GENERAL SECTIONS
-========================================= */
+.back-button {
+    background: var(--panel-light);
+    color: white;
+    border: 1px solid var(--border);
+}
 
+.back-button:hover {
+    border-color: var(--accent);
+}
+
+/* GENERAL SECTIONS */
 section {
     min-height: 75vh;
     display: flex;
@@ -167,10 +174,7 @@ section p {
     letter-spacing: 0.2em;
 }
 
-/* =========================================
-   HOME / HERO SECTION
-========================================= */
-
+/* HOME / HERO */
 .hero {
     min-height: calc(100vh - 75px);
     background:
@@ -224,10 +228,7 @@ section p {
     color: var(--accent);
 }
 
-/* =========================================
-   WHO IT'S FOR / CARDS
-========================================= */
-
+/* WHO IT'S FOR / CARDS */
 .cards {
     width: 100%;
     max-width: 1050px;
@@ -261,10 +262,7 @@ section p {
     font-size: 0.95rem;
 }
 
-/* =========================================
-   PRODUCT DEMO
-========================================= */
-
+/* PRODUCT DEMO */
 .demo-layout {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -313,20 +311,14 @@ section p {
     font-size: 0.95rem;
 }
 
-/* =========================================
-   ABOUT SECTION
-========================================= */
-
+/* ABOUT */
 .description {
     max-width: 650px;
     font-size: 1.1rem;
     line-height: 1.9;
 }
 
-/* =========================================
-   REGISTER SECTION
-========================================= */
-
+/* REGISTER SECTION */
 #register {
     background: var(--background);
 }
@@ -335,10 +327,7 @@ section p {
     font-size: 1.05rem;
 }
 
-/* =========================================
-   FOOTER
-========================================= */
-
+/* FOOTER */
 footer {
     background: #09090c;
     border-top: 1px solid var(--border);
@@ -348,17 +337,23 @@ footer {
     font-size: 0.85rem;
 }
 
+footer p + p {
+    margin-top: 8px;
+}
+
+footer a:hover {
+    color: var(--accent);
+}
+
 /* =========================================
    REGISTRATION PAGE
 ========================================= */
 
-.register-page,
 .registration-page {
     min-height: 100vh;
     background: var(--background);
 }
 
-.register-container,
 .registration-container {
     width: 100%;
     max-width: 850px;
@@ -366,30 +361,34 @@ footer {
     padding: 55px 25px 80px;
 }
 
-.register-container h1,
-.registration-container h1 {
+.registration-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.registration-heading h1 {
     font-size: clamp(2rem, 5vw, 3.5rem);
-    text-align: center;
-    margin-bottom: 12px;
+    line-height: 1.2;
+    margin: 12px 0;
 }
 
-.register-container > p,
-.registration-container > p {
+.registration-heading > p:last-child {
     color: var(--muted);
-    text-align: center;
 }
 
-/* PROGRESS BAR */
-
-.progress-container {
-    margin: 35px 0;
+/* BACK HOME */
+.back-home {
+    color: var(--muted);
+    font-weight: 600;
+    transition: color 0.2s ease;
 }
 
-.progress-label {
+/* STEP INDICATOR */
+.step-indicator {
     display: flex;
     justify-content: space-between;
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     margin-bottom: 10px;
 }
 
@@ -399,9 +398,10 @@ footer {
     background: var(--panel-light);
     border-radius: 20px;
     overflow: hidden;
+    margin-bottom: 35px;
 }
 
-.progress-bar {
+#progress-bar {
     width: 50%;
     height: 100%;
     background: var(--accent);
@@ -409,8 +409,16 @@ footer {
     transition: width 0.3s ease;
 }
 
-/* FORM CARDS */
+/* FORM STEPS */
+.registration-step {
+    display: none;
+}
 
+.registration-step.active {
+    display: block;
+}
+
+/* FORM CARDS */
 .form-card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -422,36 +430,57 @@ footer {
     text-align: left;
 }
 
-.form-card h2 {
-    font-size: 1.5rem;
-    margin-bottom: 8px;
-}
-
-.form-card > p {
-    color: var(--muted);
+.form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
     margin-bottom: 25px;
 }
 
-/* FORM GROUPS */
+.form-heading h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
 
-.form-group,
-.question-group {
+.form-heading p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #141016;
+    font-weight: 800;
+}
+
+/* FORM FIELDS */
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-fields > label,
+.form-grid > label {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 22px;
-}
-
-.form-group label,
-.question-group > label,
-.form-card label {
-    font-weight: 600;
     font-size: 0.95rem;
+    font-weight: 600;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea,
 .form-card input:not([type="checkbox"]):not([type="radio"]),
 .form-card select,
 .form-card textarea {
@@ -465,74 +494,146 @@ footer {
     outline: none;
 }
 
-.form-group textarea,
-.form-card textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus,
 .form-card input:focus,
 .form-card select:focus,
 .form-card textarea:focus {
     border-color: var(--accent);
 }
 
-.form-group input::placeholder,
 .form-card input::placeholder,
 .form-card textarea::placeholder {
     color: #85858e;
 }
 
-/* CHECKBOXES AND RADIO BUTTONS */
-
-.form-card input[type="checkbox"],
-.form-card input[type="radio"] {
-    width: auto;
-    min-height: auto;
-    accent-color: var(--accent);
-    margin-right: 8px;
+.form-card textarea {
+    min-height: 110px;
+    resize: vertical;
 }
 
-.form-card label:has(input[type="checkbox"]),
-.form-card label:has(input[type="radio"]) {
-    display: inline-flex;
-    align-items: center;
-    margin: 5px 12px 5px 0;
-    font-weight: 400;
+.form-card select option {
+    background: var(--panel);
+    color: white;
 }
 
-.checkbox-group,
-.radio-group {
+/* CONSENT */
+.consent-group {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 10px;
+}
+
+.check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.check-option input {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    margin-top: 4px;
+    accent-color: var(--accent);
+}
+
+.pink-link {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* QUESTION GROUPS */
+.question-group {
+    display: flex;
+    flex-direction: column;
     gap: 12px;
 }
 
-/* WORKDAY TIME FIELDS */
+.question-group h3 {
+    font-size: 1rem;
+}
 
-.day-time-fields {
+.field-hint {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.choice-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.choice-list input,
+.day-option input {
+    accent-color: var(--accent);
+}
+
+/* WORKDAY LIST */
+.workday-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.workday-item {
     background: var(--background);
     border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 18px;
-    margin-top: 12px;
+    padding: 15px;
 }
 
-.day-time-fields h4 {
-    margin-bottom: 12px;
+.day-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.day-option input {
+    width: 17px;
+    height: 17px;
 }
 
 .time-fields {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
+    margin-top: 15px;
+}
+
+.time-fields[hidden] {
+    display: none;
+}
+
+.time-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* OPTIONAL LABEL */
+.optional {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 400;
 }
 
 /* FORM NAVIGATION */
-
 .form-navigation {
     display: flex;
     justify-content: space-between;
@@ -541,46 +642,36 @@ footer {
     margin-top: 25px;
 }
 
-.signup-button,
-.next-button,
-.back-button {
-    border: 0;
-    border-radius: 8px;
-    padding: 13px 25px;
-    font-weight: 700;
-}
-
-.signup-button,
-.next-button {
-    background: var(--accent);
-    color: #141016;
-}
-
-.signup-button:hover,
-.next-button:hover {
-    background: var(--accent-hover);
-}
-
-.back-button {
-    background: var(--panel-light);
-    color: white;
-    border: 1px solid var(--border);
-}
-
-.back-button:hover {
-    border-color: var(--accent);
-}
-
 #form-message {
     margin-top: 20px;
     color: var(--accent);
     text-align: center;
+    font-size: 0.95rem;
 }
 
-/* =========================================
-   LEGAL / POLICY PAGES
-========================================= */
+/* REGISTRATION FOOTER */
+.registration-footer {
+    margin-top: 55px;
+    background: transparent;
+    border-top: 1px solid var(--border);
+    padding: 25px 10px;
+    text-align: center;
+}
 
+.registration-footer p {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.registration-footer a {
+    color: var(--muted);
+}
+
+.registration-footer a:hover {
+    color: var(--accent);
+}
+
+/* POLICY PAGES */
 .policy-container {
     width: 100%;
     max-width: 900px;
@@ -622,12 +713,8 @@ footer {
     text-decoration: underline;
 }
 
-/* =========================================
-   RESPONSIVE / TABLET
-========================================= */
-
+/* TABLET */
 @media (max-width: 850px) {
-
     .cards {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -642,12 +729,8 @@ footer {
     }
 }
 
-/* =========================================
-   RESPONSIVE / MOBILE
-========================================= */
-
+/* MOBILE */
 @media (max-width: 650px) {
-
     .navbar {
         padding: 15px 5%;
         flex-wrap: wrap;
@@ -716,13 +799,16 @@ footer {
         min-height: 220px;
     }
 
-    .register-container,
     .registration-container {
         padding: 35px 18px 60px;
     }
 
     .form-card {
         padding: 22px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
     }
 
     .time-fields {
