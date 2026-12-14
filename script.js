@@ -1,214 +1,232 @@
 
-// =====================================
 // MOBILE NAVIGATION
-// =====================================
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#navigation");
 
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#navigation');
+function closeMenu() {
+  if (!navigation || !menuButton) return;
+  navigation.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+}
 
 if (menuButton && navigation) {
-
-  function closeMenu() {
-    navigation.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-  }
-
-  menuButton.addEventListener('click', () => {
-    const isOpen = navigation.classList.toggle('open');
-
-    menuButton.setAttribute(
-      'aria-expanded',
-      String(isOpen)
-    );
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 
-  navigation.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
+  navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
   });
 
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      closeMenu();
-    }
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
   });
 }
 
+// OPTIONAL HOME PAGE REGISTER BUTTON
+const registerButton = document.querySelector("#register-button");
+const registrationMessage = document.querySelector("#registration-message");
 
-// =====================================
+if (registerButton && registrationMessage) {
+  registerButton.addEventListener("click", () => {
+    registrationMessage.hidden = false;
+  });
+}
+
 // REGISTRATION FORM
-// =====================================
+const form = document.querySelector("#registration-form");
 
-const registrationForm =
-  document.querySelector('#registration-form');
+if (form) {
+  const stepOne = document.querySelector("#step-1");
+  const stepTwo = document.querySelector("#step-2");
+  const nextButton = document.querySelector(".next-button");
+  const backButton = document.querySelector("#back-button");
+  const message = document.querySelector("#form-message");
+  const progressBar = document.querySelector("#progress-bar");
+  const progressNumber = document.querySelector("#progress-number");
+  const progressTrack = document.querySelector("#progress-track");
+  const stepLabel = document.querySelector("#step-label");
 
-if (registrationForm) {
+  let currentStep = 1;
 
-  const progressBar =
-    document.querySelector('#progress-bar');
+  function showStep(step) {
+    currentStep = step;
 
-  const progressNumber =
-    document.querySelector('#progress-number');
+    stepOne.classList.toggle("active", step === 1);
+    stepTwo.classList.toggle("active", step === 2);
 
-  const progressTrack =
-    document.querySelector('#progress-track');
+    const progress = step === 1 ? 50 : 100;
 
-  const message =
-    document.querySelector('#form-message');
+    progressBar.style.width = `${progress}%`;
+    progressNumber.textContent = `${progress}%`;
+    progressTrack.setAttribute("aria-valuenow", String(progress));
 
+    stepLabel.textContent = step === 1
+      ? "Step 1 of 2 — About You"
+      : "Step 2 of 2 — Your Preferences";
 
-  // =====================================
-  // UPDATE REGISTRATION PROGRESS
-  // =====================================
-
-  function updateProgress() {
-
-    const requiredFields = [
-      ...registrationForm.querySelectorAll('[required]')
-    ];
-
-    // Prevent radio buttons from being counted separately.
-    const groups = new Map();
-
-    requiredFields.forEach(field => {
-
-      const key = field.type === 'radio'
-        ? `radio-${field.name}`
-        : field.name;
-
-      if (!groups.has(key)) {
-        groups.set(key, field);
-      }
-
-    });
-
-    // Count each required field or radio group once.
-    const total = groups.size + 1;
-
-    let completed = 0;
-
-    groups.forEach(field => {
-
-      if (field.type === 'radio') {
-
-        const selected = registrationForm.querySelector(
-          `input[name="${field.name}"]:checked`
-        );
-
-        if (selected) completed++;
-
-      } else if (field.type === 'checkbox') {
-
-        if (field.checked) completed++;
-
-      } else {
-
-        if (field.value.trim() !== '') {
-          completed++;
-        }
-
-      }
-
-    });
-
-    // Count workdays as one completed requirement.
-    const selectedDays =
-      registrationForm.querySelectorAll(
-        'input[name="workdays"]:checked'
-      );
-
-    if (selectedDays.length > 0) {
-      completed++;
-    }
-
-    const percentage = Math.round(
-      (completed / total) * 100
-    );
-
-    progressBar.style.width = `${percentage}%`;
-
-    progressNumber.textContent =
-      `${percentage}%`;
-
-    progressTrack.setAttribute(
-      'aria-valuenow',
-      percentage
-    );
+    message.textContent = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // CHECK ONLY THE VISIBLE STEP
+  function validateStep(stepElement) {
+    const fields = [...stepElement.querySelectorAll(
+      "input, select, textarea"
+    )].filter(field => !field.disabled);
 
-  // Update whenever the user changes an answer.
-
-  registrationForm.addEventListener(
-    'input',
-    updateProgress
-  );
-
-  registrationForm.addEventListener(
-    'change',
-    updateProgress
-  );
-
-
-  // =====================================
-  // FORM SUBMISSION
-  // =====================================
-
-  registrationForm.addEventListener('submit', event => {
-
-    event.preventDefault();
-
-    message.textContent = '';
-
-    // Check required fields.
-    if (!registrationForm.checkValidity()) {
-
-      registrationForm.reportValidity();
-
-      return;
+    for (const field of fields) {
+      if (!field.checkValidity()) {
+        field.reportValidity();
+        field.focus();
+        return false;
+      }
     }
 
-    // Check workday selection.
-    const selectedDays =
-      registrationForm.querySelectorAll(
-        'input[name="workdays"]:checked'
+    return true;
+  }
+
+  // CHECK USER IS AT LEAST 18
+  function isAtLeast18(birthdayValue) {
+    if (!birthdayValue) return false;
+
+    const birthday = new Date(`${birthdayValue}T00:00:00`);
+    const today = new Date();
+
+    let age = today.getFullYear() - birthday.getFullYear();
+
+    const birthdayHasNotOccurred =
+      today.getMonth() < birthday.getMonth() ||
+      (today.getMonth() === birthday.getMonth() &&
+       today.getDate() < birthday.getDate());
+
+    if (birthdayHasNotOccurred) age--;
+
+    return age >= 18;
+  }
+
+  nextButton.addEventListener("click", () => {
+    if (!validateStep(stepOne)) return;
+
+    const birthday = form.elements.birthday.value;
+
+    if (!isAtLeast18(birthday)) {
+      form.elements.birthday.setCustomValidity(
+        "You must be at least 18 years old to register."
       );
-
-    if (selectedDays.length === 0) {
-
-      message.textContent =
-        'Please select at least one project workday.';
-
-      message.style.color = '#ff4088';
-
+      form.elements.birthday.reportValidity();
+      form.elements.birthday.setCustomValidity("");
       return;
     }
 
-    // Collect form information.
-    const formData =
-      new FormData(registrationForm);
-
-    const registrationData =
-      Object.fromEntries(formData.entries());
-
-    // Include all selected workdays.
-    registrationData.workdays =
-      Array.from(selectedDays).map(day => day.value);
-
-    // Show completion message.
-    message.textContent =
-      'Your registration form is complete! Database connection is the next step.';
-
-    message.style.color = '#ff80ae';
-
-    console.log(
-      'Registration Information:',
-      registrationData
-    );
-
+    showStep(2);
   });
 
+  backButton.addEventListener("click", () => {
+    showStep(1);
+  });
 
-  // Initial progress.
-  updateProgress();
+  // SHOW/HIDE TIME FIELDS FOR EACH SELECTED DAY
+  document.querySelectorAll('input[name="workdays"]').forEach(dayCheckbox => {
+    dayCheckbox.addEventListener("change", () => {
+      const item = dayCheckbox.closest(".workday-item");
+      const timeFields = item.querySelector(".time-fields");
+      const inputs = timeFields.querySelectorAll("input");
 
+      timeFields.hidden = !dayCheckbox.checked;
+
+      inputs.forEach(input => {
+        input.disabled = !dayCheckbox.checked;
+        input.required = dayCheckbox.checked;
+
+        if (!dayCheckbox.checked) {
+          input.value = "";
+          input.setCustomValidity("");
+        }
+      });
+    });
+  });
+
+  // END TIME MUST BE AFTER START TIME
+  function validateWorkdayTimes() {
+    const selectedDays = document.querySelectorAll(
+      'input[name="workdays"]:checked'
+    );
+
+    for (const dayCheckbox of selectedDays) {
+      const day = dayCheckbox.value;
+      const start = form.elements[`start_${day}`];
+      const end = form.elements[`end_${day}`];
+
+      start.setCustomValidity("");
+      end.setCustomValidity("");
+
+      if (!start.value || !end.value) {
+        const missing = !start.value ? start : end;
+        missing.setCustomValidity("Please enter both start and end times.");
+        missing.reportValidity();
+        missing.focus();
+        return false;
+      }
+
+      if (end.value <= start.value) {
+        end.setCustomValidity("End time must be later than start time.");
+        end.reportValidity();
+        end.focus();
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  // FINAL SUBMISSION
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (currentStep === 1) {
+      if (!validateStep(stepOne)) return;
+      showStep(2);
+      return;
+    }
+
+    if (!validateStep(stepTwo)) return;
+
+    if (!validateWorkdayTimes()) return;
+
+    const birthday = form.elements.birthday.value;
+
+    if (!isAtLeast18(birthday)) {
+      showStep(1);
+      form.elements.birthday.setCustomValidity(
+        "You must be at least 18 years old to register."
+      );
+      form.elements.birthday.reportValidity();
+      form.elements.birthday.setCustomValidity("");
+      return;
+    }
+
+    // Collect form values for future backend integration.
+    const formData = new FormData(form);
+    const registrationData = Object.fromEntries(formData.entries());
+
+    registrationData.workdays = [...form.querySelectorAll(
+      'input[name="workdays"]:checked'
+    )].map(day => ({
+      day: day.value,
+      start: form.elements[`start_${day.value}`].value,
+      end: form.elements[`end_${day.value}`].value
+    }));
+
+    // This is a frontend demonstration only.
+    // No database or phone verification is connected yet.
+    console.log("Registration information:", registrationData);
+
+    message.textContent =
+      "Your information passed validation. Registration is not yet saved because a backend has not been connected.";
+    message.classList.add("success-message");
+  });
+
+  showStep(1);
 }
