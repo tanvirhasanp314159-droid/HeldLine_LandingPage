@@ -45,7 +45,6 @@
 
         <div class="form-heading">
           <span class="step-number">1</span>
-
           <div>
             <h2>Preferences</h2>
             <p>When and how you want to be checked in on.</p>
@@ -56,7 +55,6 @@
 
           <label>
             Timezone
-
             <select name="timezone" required>
               <option value="">Select your timezone</option>
               <option value="America/New_York">America/New_York</option>
@@ -70,7 +68,6 @@
 
           <label>
             Preferred Language
-
             <select name="language" required>
               <option value="">Select your language</option>
               <option value="English">English</option>
@@ -84,83 +81,152 @@
             <h3>Which days do you work on your project?</h3>
 
             <p class="field-hint">
-              Select all that apply. Then choose a check-in time for each day.
+              Select all that apply. Then choose a start and end time for each day.
             </p>
 
             <div class="day-time-list">
 
+              <!-- MONDAY -->
               <div class="day-time-row">
                 <label class="day-checkbox">
                   <input type="checkbox" name="workdays" value="Monday">
                   Monday
                 </label>
-                <select data-time-for="Monday" disabled>
-                  <option value="">Choose a check-in time</option>
-                </select>
+
+                <div class="day-time-fields">
+                  <label for="start-time-Monday">Start Time</label>
+                  <select id="start-time-Monday" data-time-for="Monday" disabled>
+                    <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="end-time-Monday">End Time</label>
+                  <select id="end-time-Monday" data-end-time-for="Monday" disabled>
+                    <option value="">Choose an end time</option>
+                  </select>
+                </div>
               </div>
 
+              <!-- TUESDAY -->
               <div class="day-time-row">
                 <label class="day-checkbox">
                   <input type="checkbox" name="workdays" value="Tuesday">
                   Tuesday
                 </label>
-                <select data-time-for="Tuesday" disabled>
-                  <option value="">Choose a check-in time</option>
-                </select>
+
+                <div class="day-time-fields">
+                  <label for="start-time-Tuesday">Start Time</label>
+                  <select id="start-time-Tuesday" data-time-for="Tuesday" disabled>
+                    <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="end-time-Tuesday">End Time</label>
+                  <select id="end-time-Tuesday" data-end-time-for="Tuesday" disabled>
+                    <option value="">Choose an end time</option>
+                  </select>
+                </div>
               </div>
 
+              <!-- WEDNESDAY -->
               <div class="day-time-row">
                 <label class="day-checkbox">
                   <input type="checkbox" name="workdays" value="Wednesday">
                   Wednesday
                 </label>
-                <select data-time-for="Wednesday" disabled>
-                  <option value="">Choose a check-in time</option>
-                </select>
+
+                <div class="day-time-fields">
+                  <label for="start-time-Wednesday">Start Time</label>
+                  <select id="start-time-Wednesday" data-time-for="Wednesday" disabled>
+                    <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="end-time-Wednesday">End Time</label>
+                  <select id="end-time-Wednesday" data-end-time-for="Wednesday" disabled>
+                    <option value="">Choose an end time</option>
+                  </select>
+                </div>
               </div>
 
+              <!-- THURSDAY -->
               <div class="day-time-row">
                 <label class="day-checkbox">
                   <input type="checkbox" name="workdays" value="Thursday">
                   Thursday
                 </label>
-                <select data-time-for="Thursday" disabled>
-                  <option value="">Choose a check-in time</option>
-                </select>
+
+                <div class="day-time-fields">
+                  <label for="start-time-Thursday">Start Time</label>
+                  <select id="start-time-Thursday" data-time-for="Thursday" disabled>
+                    <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="end-time-Thursday">End Time</label>
+                  <select id="end-time-Thursday" data-end-time-for="Thursday" disabled>
+                    <option value="">Choose an end time</option>
+                  </select>
+                </div>
               </div>
 
+              <!-- FRIDAY -->
               <div class="day-time-row">
                 <label class="day-checkbox">
                   <input type="checkbox" name="workdays" value="Friday">
                   Friday
                 </label>
-                <select data-time-for="Friday" disabled>
-                  <option value="">Choose a check-in time</option>
-                </select>
+
+                <div class="day-time-fields">
+                  <label for="start-time-Friday">Start Time</label>
+                  <select id="start-time-Friday" data-time-for="Friday" disabled>
+                    <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="end-time-Friday">End Time</label>
+                  <select id="end-time-Friday" data-end-time-for="Friday" disabled>
+                    <option value="">Choose an end time</option>
+                  </select>
+                </div>
               </div>
 
+              <!-- SATURDAY -->
               <div class="day-time-row">
                 <label class="day-checkbox">
                   <input type="checkbox" name="workdays" value="Saturday">
                   Saturday
                 </label>
-                <select data-time-for="Saturday" disabled>
-                  <option value="">Choose a check-in time</option>
-                </select>
+
+                <div class="day-time-fields">
+                  <label for="start-time-Saturday">Start Time</label>
+                  <select id="start-time-Saturday" data-time-for="Saturday" disabled>
+                    <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="end-time-Saturday">End Time</label>
+                  <select id="end-time-Saturday" data-end-time-for="Saturday" disabled>
+                    <option value="">Choose an end time</option>
+                  </select>
+                </div>
               </div>
 
+              <!-- SUNDAY -->
               <div class="day-time-row">
                 <label class="day-checkbox">
                   <input type="checkbox" name="workdays" value="Sunday">
                   Sunday
                 </label>
-                <select data-time-for="Sunday" disabled>
-                  <option value="">Choose a check-in time</option>
-                </select>
+
+                <div class="day-time-fields">
+                  <label for="start-time-Sunday">Start Time</label>
+                  <select id="start-time-Sunday" data-time-for="Sunday" disabled>
+                    <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="end-time-Sunday">End Time</label>
+                  <select id="end-time-Sunday" data-end-time-for="Sunday" disabled>
+                    <option value="">Choose an end time</option>
+                  </select>
+                </div>
               </div>
 
             </div>
-
           </div>
 
         </div>
@@ -172,7 +238,6 @@
 
         <div class="form-heading">
           <span class="step-number">2</span>
-
           <div>
             <h2>Your Project</h2>
             <p>What are you working toward?</p>
@@ -183,7 +248,6 @@
 
           <label>
             What's Your Goal?
-
             <input type="text" name="goal"
               placeholder="e.g. Ship my side project by June"
               required>
@@ -191,7 +255,6 @@
 
           <label>
             Category
-
             <select name="category" required>
               <option value="">Choose a category</option>
               <option>Education</option>
@@ -206,7 +269,6 @@
 
           <label>
             Project Timeline
-
             <select name="timeline" required>
               <option value="">Choose your timeline</option>
               <option>One week</option>
@@ -226,7 +288,6 @@
 
         <div class="form-heading">
           <span class="step-number">3</span>
-
           <div>
             <h2>A Few Quick Questions</h2>
             <p>Help us personalize your experience.</p>
@@ -237,107 +298,41 @@
 
           <div class="question-group">
             <h3>What stage is your project currently in?</h3>
-
             <div class="choice-list">
-              <label>
-                <input type="radio" name="stage" value="Vague idea" required>
-                A. Vague idea, not much else
-              </label>
-
-              <label>
-                <input type="radio" name="stage" value="General direction">
-                B. I know the general direction
-              </label>
-
-              <label>
-                <input type="radio" name="stage" value="Solid plan">
-                C. I have a solid plan
-              </label>
-
-              <label>
-                <input type="radio" name="stage" value="Fully mapped out">
-                D. Fully mapped out
-              </label>
+              <label><input type="radio" name="stage" value="Vague idea" required> A. Vague idea, not much else</label>
+              <label><input type="radio" name="stage" value="General direction"> B. I know the general direction</label>
+              <label><input type="radio" name="stage" value="Solid plan"> C. I have a solid plan</label>
+              <label><input type="radio" name="stage" value="Fully mapped out"> D. Fully mapped out</label>
             </div>
           </div>
 
           <div class="question-group">
             <h3>What is the status of your project currently?</h3>
-
             <div class="choice-list">
-              <label>
-                <input type="radio" name="status" value="Not started" required>
-                A. Haven't started
-              </label>
-
-              <label>
-                <input type="radio" name="status" value="Just getting going">
-                B. Just getting going
-              </label>
-
-              <label>
-                <input type="radio" name="status" value="Partway through">
-                C. Partway through
-              </label>
-
-              <label>
-                <input type="radio" name="status" value="Final stretch">
-                D. Final stretch
-              </label>
+              <label><input type="radio" name="status" value="Not started" required> A. Haven't started</label>
+              <label><input type="radio" name="status" value="Just getting going"> B. Just getting going</label>
+              <label><input type="radio" name="status" value="Partway through"> C. Partway through</label>
+              <label><input type="radio" name="status" value="Final stretch"> D. Final stretch</label>
             </div>
           </div>
 
           <div class="question-group">
             <h3>How many times have you attempted this project?</h3>
-
             <div class="choice-list">
-              <label>
-                <input type="radio" name="attempts" value="Brand new" required>
-                A. Brand new
-              </label>
-
-              <label>
-                <input type="radio" name="attempts" value="Tried once">
-                B. Tried once
-              </label>
-
-              <label>
-                <input type="radio" name="attempts" value="Tried a few times">
-                C. Tried a few times
-              </label>
-
-              <label>
-                <input type="radio" name="attempts" value="Been at this a while">
-                D. Been at this a while
-              </label>
+              <label><input type="radio" name="attempts" value="Brand new" required> A. Brand new</label>
+              <label><input type="radio" name="attempts" value="Tried once"> B. Tried once</label>
+              <label><input type="radio" name="attempts" value="Tried a few times"> C. Tried a few times</label>
+              <label><input type="radio" name="attempts" value="Been at this a while"> D. Been at this a while</label>
             </div>
           </div>
 
           <div class="question-group">
-            <h3>
-              How many hours can you dedicate to your project each week?
-            </h3>
-
+            <h3>How many hours can you dedicate to your project each week?</h3>
             <div class="choice-list">
-              <label>
-                <input type="radio" name="availability" value="Less than 1 hour" required>
-                A. Less than 1 hour
-              </label>
-
-              <label>
-                <input type="radio" name="availability" value="1 to 3 hours">
-                B. 1 to 3 hours
-              </label>
-
-              <label>
-                <input type="radio" name="availability" value="4 to 7 hours">
-                C. 4 to 7 hours
-              </label>
-
-              <label>
-                <input type="radio" name="availability" value="8+ hours">
-                D. 8+ hours
-              </label>
+              <label><input type="radio" name="availability" value="Less than 1 hour" required> A. Less than 1 hour</label>
+              <label><input type="radio" name="availability" value="1 to 3 hours"> B. 1 to 3 hours</label>
+              <label><input type="radio" name="availability" value="4 to 7 hours"> C. 4 to 7 hours</label>
+              <label><input type="radio" name="availability" value="8+ hours"> D. 8+ hours</label>
             </div>
           </div>
 
@@ -350,7 +345,6 @@
 
         <div class="form-heading">
           <span class="step-number">4</span>
-
           <div>
             <h2>One Last Thing!</h2>
             <p>Almost there.</p>
@@ -358,34 +352,24 @@
         </div>
 
         <div class="form-fields">
-
           <label>
             Referral Code
             <span class="optional">Optional</span>
-
-            <input type="text" name="referral"
-              placeholder="E.G. AB12CD">
-
+            <input type="text" name="referral" placeholder="E.G. AB12CD">
             <span class="field-hint">
               Got one from a friend? Pop it in here.
             </span>
           </label>
-
         </div>
       </section>
 
       <!-- NAVIGATION BUTTONS -->
 
       <div class="form-actions">
-
-        <a href="register.html" class="secondary-button">
-          ← Back
-        </a>
-
+        <a href="register.html" class="secondary-button">← Back</a>
         <button type="submit" class="signup-button">
           Complete Demo Registration →
         </button>
-
       </div>
 
       <p id="form-message" role="status" aria-live="polite"></p>
@@ -395,25 +379,17 @@
     <!-- SUCCESS MESSAGE -->
 
     <div id="success-message" class="success-message" hidden>
-
       <div class="success-icon">✓</div>
-
       <h2>You're All Set!</h2>
-
       <p>
         Your demo registration has been completed.
         Thank you for trying The Held Line.
       </p>
-
       <p class="field-hint">
         This is a demonstration. Your information has not been
         saved to a permanent account or database.
       </p>
-
-      <a href="index.html" class="button">
-        Return Home
-      </a>
-
+      <a href="index.html" class="button">Return Home</a>
     </div>
 
     <footer class="registration-footer">
