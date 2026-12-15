@@ -286,10 +286,16 @@ if (questionsForm) {
         return;
       }
 
+      const endTimeDropdown = document.querySelector(
+        `select[data-end-time-for="${day}"]`
+      );
+      
       checkinTimes[day] = {
-        time: timeSelect.value,
-        displayTime:
-          timeSelect.options[timeSelect.selectedIndex].textContent
+        time: timeDropdown.value,
+        displayTime: timeDropdown.selectedOptions[0].textContent,
+      
+        endTime: endTimeDropdown.value,
+        displayEndTime: endTimeDropdown.selectedOptions[0].textContent
       };
 
     }
