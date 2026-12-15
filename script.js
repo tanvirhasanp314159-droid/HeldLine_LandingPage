@@ -1,3 +1,4 @@
+
 // =====================================
 // MOBILE NAVIGATION
 // =====================================
@@ -51,20 +52,20 @@ if (registrationForm) {
 
     message.textContent = '';
 
-    // Check that all required fields are completed.
+    // Check required fields.
     if (!registrationForm.checkValidity()) {
       registrationForm.reportValidity();
       return;
     }
 
-    // Collect the account information.
+    // Collect account information.
     const formData = new FormData(registrationForm);
 
     const accountData = Object.fromEntries(
       formData.entries()
     );
 
-    // Keep the information temporarily for Page 2.
+    // Temporarily save information for Page 2.
     try {
 
       sessionStorage.setItem(
@@ -72,7 +73,6 @@ if (registrationForm) {
         JSON.stringify(accountData)
       );
 
-      // Continue to the second registration page.
       window.location.href = 'questions.html';
 
     } catch (error) {
@@ -90,8 +90,10 @@ if (registrationForm) {
 
 
 // =====================================
-// TIME DROPDOWN OPTIONS
+// TIME DROPDOWN FUNCTIONS
 // =====================================
+
+// Convert time into a readable AM/PM format.
 
 function formatTime(hour, minute) {
 
@@ -109,6 +111,8 @@ function formatTime(hour, minute) {
 }
 
 
+// Populate the Start Time dropdown.
+
 function populateTimeOptions(select) {
 
   // Start at 6:00 AM and end at 10:00 PM.
@@ -116,7 +120,6 @@ function populateTimeOptions(select) {
 
     for (let minute = 0; minute < 60; minute += 30) {
 
-      // Do not add times after 10:00 PM.
       if (hour === 22 && minute > 0) {
         continue;
       }
@@ -125,7 +128,7 @@ function populateTimeOptions(select) {
 
       const formattedTime = formatTime(hour, minute);
 
-      // Store time in 24-hour format.
+      // Store values in 24-hour format.
       option.value =
         `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 
@@ -133,6 +136,80 @@ function populateTimeOptions(select) {
 
       select.appendChild(option);
     }
+  }
+}
+
+
+// Convert HH:MM into minutes.
+
+function convertTimeToMinutes(time) {
+
+  if (!time) return null;
+
+  const [hours, minutes] = time.split(':').map(Number);
+
+  return hours * 60 + minutes;
+}
+
+
+// =====================================
+// END TIME DROPDOWN
+// =====================================
+
+function populateEndTimeOptions(endSelect, startTime) {
+
+  const previousValue = endSelect.value;
+
+  // Reset existing options.
+  endSelect.innerHTML = '';
+
+  const placeholder = document.createElement('option');
+
+  placeholder.value = '';
+  placeholder.textContent = 'Choose an end time';
+
+  endSelect.appendChild(placeholder);
+
+  const startMinutes = convertTimeToMinutes(startTime);
+
+  if (startMinutes === null) {
+    return;
+  }
+
+  // End times must be later than the selected start time.
+  // End times are available up to 11:30 PM.
+
+  for (
+    let minutes = 6 * 60;
+    minutes <= 23 * 60 + 30;
+    minutes += 30
+  ) {
+
+    if (minutes <= startMinutes) {
+      continue;
+    }
+
+    const hour = Math.floor(minutes / 60);
+    const minute = minutes % 60;
+
+    const option = document.createElement('option');
+
+    option.value =
+      `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+
+    option.textContent = formatTime(hour, minute);
+
+    endSelect.appendChild(option);
+  }
+
+  // Preserve the previous selection if it is still valid.
+  if (
+    previousValue &&
+    Array.from(endSelect.options).some(
+      option => option.value === previousValue
+    )
+  ) {
+    endSelect.value = previousValue;
   }
 }
 
@@ -166,9 +243,13 @@ if (questionsForm) {
     );
 
     if (!savedData) {
+
       window.location.replace('register.html');
+
     } else {
+
       accountData = JSON.parse(savedData);
+
     }
 
   } catch (error) {
@@ -193,36 +274,107 @@ if (questionsForm) {
 
     const day = checkbox.value;
 
-    const timeSelect =
+    // Start Time dropdown.
+    const startSelect =
       questionsForm.querySelector(
         `[data-time-for="${day}"]`
       );
 
-    if (!timeSelect) return;
+    // End Time dropdown.
+    const endSelect =
+      questionsForm.querySelector(
+        `[data-end-time-for="${day}"]`
+      );
 
-    // Add available times.
-    populateTimeOptions(timeSelect);
+    if (!startSelect || !endSelect) return;
 
-    // Enable time selection only when the day is selected.
-    function updateTimeDropdown() {
 
-      timeSelect.disabled = !checkbox.checked;
+    // Populate Start Time options.
+    populateTimeOptions(startSelect);
 
-      timeSelect.required = checkbox.checked;
+
+    // =====================================
+    // UPDATE END TIME OPTIONS
+    // =====================================
+
+    function updateEndTime() {
 
       if (!checkbox.checked) {
-        timeSelect.value = '';
+
+        endSelect.disabled = true;
+        endSelect.required = false;
+        endSelect.value = '';
+
+        return;
+      }
+
+      if (!startSelect.value) {
+
+        endSelect.disabled = true;
+        endSelect.required = true;
+
+        endSelect.innerHTML =
+          '<option value="">Choose an end time</option>';
+
+        return;
+      }
+
+      // Enable End Time after a start time is selected.
+      endSelect.disabled = false;
+      endSelect.required = true;
+
+      populateEndTimeOptions(
+        endSelect,
+        startSelect.value
+      );
+
+    }
+
+
+    // =====================================
+    // UPDATE START TIME STATE
+    // =====================================
+
+    function updateWorkday() {
+
+      startSelect.disabled = !checkbox.checked;
+
+      startSelect.required = checkbox.checked;
+
+      if (!checkbox.checked) {
+
+        startSelect.value = '';
+
+        endSelect.disabled = true;
+        endSelect.required = false;
+        endSelect.value = '';
+
+      } else {
+
+        updateEndTime();
+
       }
 
     }
 
-    checkbox.addEventListener(
-      'change',
-      updateTimeDropdown
-    );
 
-    // Initial dropdown state.
-    updateTimeDropdown();
+    // When the user selects or changes a start time.
+    startSelect.addEventListener('change', () => {
+
+      // Reset the previous end time when the start changes.
+      endSelect.value = '';
+
+      updateEndTime();
+
+    });
+
+
+    // When the user selects or deselects a workday.
+    checkbox.addEventListener('change', updateWorkday);
+
+
+    // Initial state.
+    updateWorkday();
 
   });
 
@@ -237,7 +389,7 @@ if (questionsForm) {
 
     message.textContent = '';
 
-    // Check all regular required fields.
+    // Check regular required fields.
     if (!questionsForm.checkValidity()) {
 
       questionsForm.reportValidity();
@@ -264,7 +416,7 @@ if (questionsForm) {
 
 
     // =====================================
-    // COLLECT CHECK-IN TIMES
+    // COLLECT START AND END TIMES
     // =====================================
 
     const checkinTimes = {};
@@ -276,26 +428,64 @@ if (questionsForm) {
           `[data-time-for="${day}"]`
         );
 
+      const endTimeDropdown =
+        questionsForm.querySelector(
+          `[data-end-time-for="${day}"]`
+        );
+
+
+      // Check Start Time.
       if (!timeSelect || !timeSelect.value) {
 
         message.textContent =
-          `Please choose a check-in time for ${day}.`;
+          `Please choose a start time for ${day}.`;
 
         timeSelect?.focus();
 
         return;
       }
 
-      const endTimeDropdown = document.querySelector(
-        `select[data-end-time-for="${day}"]`
-      );
-      
+
+      // Check End Time.
+      if (!endTimeDropdown || !endTimeDropdown.value) {
+
+        message.textContent =
+          `Please choose an end time for ${day}.`;
+
+        endTimeDropdown?.focus();
+
+        return;
+      }
+
+
+      // Make sure the end time is later than the start time.
+      if (
+        convertTimeToMinutes(endTimeDropdown.value) <=
+        convertTimeToMinutes(timeSelect.value)
+      ) {
+
+        message.textContent =
+          `The end time for ${day} must be later than the start time.`;
+
+        endTimeDropdown.focus();
+
+        return;
+      }
+
+
+      // Save both times.
       checkinTimes[day] = {
-        time: timeDropdown.value,
-        displayTime: timeDropdown.selectedOptions[0].textContent,
-      
+
+        time: timeSelect.value,
+
+        displayTime:
+          timeSelect.selectedOptions[0].textContent,
+
         endTime: endTimeDropdown.value,
-        displayEndTime: endTimeDropdown.selectedOptions[0].textContent
+
+        displayEndTime:
+          endTimeDropdown.selectedOptions[0].textContent
+
       };
 
     }
@@ -311,15 +501,15 @@ if (questionsForm) {
       formData.entries()
     );
 
-    // Remove individual time fields from the main object.
+    // Remove individual time fields if present.
     selectedDays.forEach(day => {
       delete projectData[`time_${day}`];
     });
 
-    // Add all selected workdays.
+    // Add selected workdays.
     projectData.workdays = selectedDays;
 
-    // Add each day's selected check-in time.
+    // Add each day's start and end times.
     projectData.checkinTimes = checkinTimes;
 
 
@@ -342,19 +532,25 @@ if (questionsForm) {
       completeRegistration
     );
 
-    // Hide the form after successful completion.
+
+    // Hide the form.
     questionsForm.hidden = true;
 
     message.textContent = '';
 
-    // Show the completion screen.
+
+    // Show completion screen.
     if (successMessage) {
+
       successMessage.hidden = false;
+
       successMessage.scrollIntoView({
         behavior: 'smooth',
         block: 'center'
       });
+
     }
+
 
     // Remove temporary account information.
     sessionStorage.removeItem('heldLineRegistration');
