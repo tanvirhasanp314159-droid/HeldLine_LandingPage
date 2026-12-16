@@ -14,7 +14,6 @@
     <a class="logo" href="index.html">
       THE HELD <span>LINE</span>
     </a>
-
     <a class="back-home" href="index.html">← Back to Home</a>
   </header>
 
@@ -31,7 +30,6 @@
         <span>Step 2 of 2 — Your Preferences</span>
         <span>100%</span>
       </div>
-
       <div class="progress-track">
         <div class="progress-fill" style="width: 100%"></div>
       </div>
@@ -40,7 +38,6 @@
     <form id="questions-form">
 
       <!-- PREFERENCES -->
-
       <section class="form-card">
 
         <div class="form-heading">
@@ -77,11 +74,9 @@
           </label>
 
           <div class="question-group">
-
             <h3>Which days do you work on your project?</h3>
-
             <p class="field-hint">
-              Select all that apply. Then choose a start and end time for each day.
+              Select all that apply. Then choose your start time, one break, and end time for each day.
             </p>
 
             <div class="day-time-list">
@@ -97,6 +92,16 @@
                   <label for="start-time-Monday">Start Time</label>
                   <select id="start-time-Monday" data-time-for="Monday" disabled>
                     <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="break-start-Monday">Break Start</label>
+                  <select id="break-start-Monday" data-break-start-for="Monday" disabled>
+                    <option value="">Choose a break start</option>
+                  </select>
+
+                  <label for="break-end-Monday">Break End</label>
+                  <select id="break-end-Monday" data-break-end-for="Monday" disabled>
+                    <option value="">Choose a break end</option>
                   </select>
 
                   <label for="end-time-Monday">End Time</label>
@@ -119,6 +124,16 @@
                     <option value="">Choose a start time</option>
                   </select>
 
+                  <label for="break-start-Tuesday">Break Start</label>
+                  <select id="break-start-Tuesday" data-break-start-for="Tuesday" disabled>
+                    <option value="">Choose a break start</option>
+                  </select>
+
+                  <label for="break-end-Tuesday">Break End</label>
+                  <select id="break-end-Tuesday" data-break-end-for="Tuesday" disabled>
+                    <option value="">Choose a break end</option>
+                  </select>
+
                   <label for="end-time-Tuesday">End Time</label>
                   <select id="end-time-Tuesday" data-end-time-for="Tuesday" disabled>
                     <option value="">Choose an end time</option>
@@ -137,6 +152,16 @@
                   <label for="start-time-Wednesday">Start Time</label>
                   <select id="start-time-Wednesday" data-time-for="Wednesday" disabled>
                     <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="break-start-Wednesday">Break Start</label>
+                  <select id="break-start-Wednesday" data-break-start-for="Wednesday" disabled>
+                    <option value="">Choose a break start</option>
+                  </select>
+
+                  <label for="break-end-Wednesday">Break End</label>
+                  <select id="break-end-Wednesday" data-break-end-for="Wednesday" disabled>
+                    <option value="">Choose a break end</option>
                   </select>
 
                   <label for="end-time-Wednesday">End Time</label>
@@ -159,6 +184,16 @@
                     <option value="">Choose a start time</option>
                   </select>
 
+                  <label for="break-start-Thursday">Break Start</label>
+                  <select id="break-start-Thursday" data-break-start-for="Thursday" disabled>
+                    <option value="">Choose a break start</option>
+                  </select>
+
+                  <label for="break-end-Thursday">Break End</label>
+                  <select id="break-end-Thursday" data-break-end-for="Thursday" disabled>
+                    <option value="">Choose a break end</option>
+                  </select>
+
                   <label for="end-time-Thursday">End Time</label>
                   <select id="end-time-Thursday" data-end-time-for="Thursday" disabled>
                     <option value="">Choose an end time</option>
@@ -177,6 +212,16 @@
                   <label for="start-time-Friday">Start Time</label>
                   <select id="start-time-Friday" data-time-for="Friday" disabled>
                     <option value="">Choose a start time</option>
+                  </select>
+
+                  <label for="break-start-Friday">Break Start</label>
+                  <select id="break-start-Friday" data-break-start-for="Friday" disabled>
+                    <option value="">Choose a break start</option>
+                  </select>
+
+                  <label for="break-end-Friday">Break End</label>
+                  <select id="break-end-Friday" data-break-end-for="Friday" disabled>
+                    <option value="">Choose a break end</option>
                   </select>
 
                   <label for="end-time-Friday">End Time</label>
@@ -199,6 +244,16 @@
                     <option value="">Choose a start time</option>
                   </select>
 
+                  <label for="break-start-Saturday">Break Start</label>
+                  <select id="break-start-Saturday" data-break-start-for="Saturday" disabled>
+                    <option value="">Choose a break start</option>
+                  </select>
+
+                  <label for="break-end-Saturday">Break End</label>
+                  <select id="break-end-Saturday" data-break-end-for="Saturday" disabled>
+                    <option value="">Choose a break end</option>
+                  </select>
+
                   <label for="end-time-Saturday">End Time</label>
                   <select id="end-time-Saturday" data-end-time-for="Saturday" disabled>
                     <option value="">Choose an end time</option>
@@ -219,6 +274,16 @@
                     <option value="">Choose a start time</option>
                   </select>
 
+                  <label for="break-start-Sunday">Break Start</label>
+                  <select id="break-start-Sunday" data-break-start-for="Sunday" disabled>
+                    <option value="">Choose a break start</option>
+                  </select>
+
+                  <label for="break-end-Sunday">Break End</label>
+                  <select id="break-end-Sunday" data-break-end-for="Sunday" disabled>
+                    <option value="">Choose a break end</option>
+                  </select>
+
                   <label for="end-time-Sunday">End Time</label>
                   <select id="end-time-Sunday" data-end-time-for="Sunday" disabled>
                     <option value="">Choose an end time</option>
@@ -228,12 +293,10 @@
 
             </div>
           </div>
-
         </div>
       </section>
 
       <!-- PROJECT -->
-
       <section class="form-card">
 
         <div class="form-heading">
@@ -283,7 +346,6 @@
       </section>
 
       <!-- QUICK QUESTIONS -->
-
       <section class="form-card">
 
         <div class="form-heading">
@@ -340,7 +402,6 @@
       </section>
 
       <!-- OPTIONAL REFERRAL -->
-
       <section class="form-card">
 
         <div class="form-heading">
@@ -364,7 +425,6 @@
       </section>
 
       <!-- NAVIGATION BUTTONS -->
-
       <div class="form-actions">
         <a href="register.html" class="secondary-button">← Back</a>
         <button type="submit" class="signup-button">
@@ -377,7 +437,6 @@
     </form>
 
     <!-- SUCCESS MESSAGE -->
-
     <div id="success-message" class="success-message" hidden>
       <div class="success-icon">✓</div>
       <h2>You're All Set!</h2>
